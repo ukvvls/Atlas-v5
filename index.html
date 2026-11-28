@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ATLAS v5 — Liquid Jelly Study Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="atlas-jelly.css" />
+</head>
+<body data-accent="gold">
+  <div class="jelly-backdrop" aria-hidden="true"></div>
+
+  <!-- Top Bar -->
+  <header class="atlas-topbar">
+    <div class="brand-group">
+      <div class="brand-badge">A</div>
+      <div>
+        <span class="brand-name">ATLAS <small>v5</small></span>
+        <span class="brand-tag">LIQUID JELLY INTELLIGENCE</span>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <div class="accent-picker" role="group" aria-label="لون الإضاءة">
+        <button class="accent-swatch selected" data-accent="gold" title="ذهبي خفيف"></button>
+        <button class="accent-swatch" data-accent="crimson" title="أحمر داكن خفيف"></button>
+        <button class="accent-swatch" data-accent="navy" title="أزرق داكن خفيف"></button>
+        <button class="accent-swatch" data-accent="emerald" title="أخضر داكن خفيف"></button>
+        <button class="accent-swatch" data-accent="rose" title="وردي خفيف"></button>
+      </div>
+      <button class="jelly-chip-btn" id="langSwitchBtn">EN</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="atlas-main">
+    <!-- 1. DASHBOARD -->
+    <section id="view-home" class="atlas-page active">
+      <div class="jelly-surface hero-panel">
+        <div class="hero-text">
+          <span class="pill-tag" data-i18n="heroBadge">ATLAS v5 • NEW REPO BUILD</span>
+          <h1><span data-i18n="greet">أهلاً،</span> <span id="homeStudentName">طالب ATLAS</span></h1>
+          <p id="homeStudentMeta">الصف الثالث الثانوي — عام | تحليل سريع بالروابط والكتب والخرائط الذهنية مع رتب E → S.</p>
+          <div class="hero-btns">
+            <button class="jelly-btn-accent" data-nav="books" data-i18n="goBooks">تحليل رابط أو كتاب</button>
+            <button class="jelly-btn-ghost" data-nav="studio" data-i18n="goStudio">فتح الاستوديو والخرائط</button>
+          </div>
+        </div>
+
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52" />
+            <circle class="ring-fill" id="homeProgressCircle" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="ring-center">
+            <strong id="homeProgressPct">0%</strong>
+            <span data-i18n="progressLabel">الإنجاز</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <article class="jelly-surface stat-box">
+          <span class="stat-title" data-i18n="statBooks">الكتب والروابط</span>
+          <strong id="statBooksCount">0</strong>
+          <small data-i18n="statBooksSub">مصادر محللة</small>
+        </article>
+        <article class="jelly-surface stat-box">
+          <span class="stat-title" data-i18n="statHours">ساعات المذاكرة</span>
+          <strong id="statHoursCount">0.0</strong>
+          <small data-i18n="statHoursSub">ساعات مكتملة</small>
+        </article>
+        <article class="jelly-surface stat-box">
+          <span class="stat-title" data-i18n="statLessons">الحصص المنجزة</span>
+          <strong id="statLessonsCount">0</strong>
+          <small data-i18n="statLessonsSub">من الجدول</small>
+        </article>
+        <article class="jelly-surface stat-box">
+          <span class="stat-title" data-i18n="statRank">الرتبة الحالية</span>
+          <strong id="statRankLetter" class="rank-letter">E</strong>
+          <small data-i18n="statRankSub">سلم E ← S</small>
+        </article>
+      </div>
+
+      <div class="jelly-surface rank-ladder">
+        <div class="ladder-top">
+          <span data-i18n="rankLadderTitle">سلم الرتب</span>
+          <span class="tag-badge" id="rankLadderBadge">الرتبة: E</span>
+        </div>
+        <div class="ladder-grid">
+          <div class="ladder-node" data-tier="E"><b>E</b><small>&lt;40%</small></div>
+          <div class="ladder-node" data-tier="D"><b>D</b><small>40%+</small></div>
+          <div class="ladder-node" data-tier="C"><b>C</b><small>55%+</small></div>
+          <div class="ladder-node" data-tier="B"><b>B</b><small>70%+</small></div>
+          <div class="ladder-node" data-tier="A"><b>A</b><small>85%+</small></div>
+          <div class="ladder-node" data-tier="S"><b>S</b><small>95%+</small></div>
+        </div>
+      </div>
+
+      <div class="jelly-surface activity-bar">
+        <span class="pulse-dot"></span>
+        <span id="homeActivityText">جاهز للبدء: ضع رابط كتاب أو مقال أو ارفع PDF ليتم تحليله وبناء خريطته الذهنية.</span>
+      </div>
+    </section>
+
+    <!-- 2. BOOKS & DIRECT LINK ANALYZER -->
+    <section id="view-books" class="atlas-page">
+      <div class="page-head">
+        <span class="pill-tag">LINK & BOOK INGESTION</span>
+        <h2 data-i18n="booksTitle">مختبر الروابط والكتب السريع</h2>
+        <p data-i18n="booksSub">الصق رابط كتاب مباشر أو رابط صفحة/مقال ليتم جلبه وتحليله وبناء الخريطة الذهنية فورًا، أو ارفع PDF وابحث عن الكتب.</p>
+      </div>
+
+      <!-- Direct Link Fast Card (Always accessible + tab) -->
+      <div class="jelly-surface pad-box fast-link-box">
+        <label class="stack-field">
+          <span class="fast-link-label" data-i18n="fastLinkLabel">رابط كتاب أو مصدر مباشر للتحليل السريع</span>
+          <div class="row-gap">
+            <input type="url" id="quickBookUrl" class="jelly-input" dir="ltr" placeholder="https://example.com/book-or-article" />
+            <button type="button" class="jelly-btn-accent" id="quickAnalyzeUrlBtn" data-i18n="fastAnalyzeBtn">جلب وتحليل الآن ✦</button>
+          </div>
+        </label>
+        <p class="hint-line">يستخرج النص تلقائيًا سواء كان رابط PDF مباشر أو صفحة ويب/كتاب، ثم ينقلك مباشرة إلى الاستوديو لبناء الملخص والخريطة الذهنية والأسئلة.</p>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-tab="pane-pdf" data-i18n="tabPdf">ملف PDF من الجهاز</button>
+        <button class="mode-tab" data-tab="pane-search" data-i18n="tabSearch">بحث في الكتب المفتوحة</button>
+        <button class="mode-tab" data-tab="pane-paste" data-i18n="tabPaste">لصق نص مباشر</button>
+      </div>
+
+      <div id="pane-pdf" class="mode-pane active jelly-surface pad-box">
+        <label class="drop-zone" id="pdfDropZone">
+          <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden />
+          <div class="drop-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0-4 4m4-4 4 4"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          </div>
+          <strong data-i18n="dropPdfTitle">اسحب ملف PDF هنا أو اضغط للاختيار</strong>
+          <small>قراءة سريعة حتى 500MB داخل المتصفح</small>
+        </label>
+
+        <div id="pdfSelectedBar" class="file-chip hidden">
+          <div>
+            <strong id="pdfSelectedName">book.pdf</strong>
+            <small id="pdfSelectedSize">0 MB</small>
+          </div>
+          <button type="button" class="ghost-action" id="clearPdfBtn" data-i18n="remove">إزالة</button>
+        </div>
+
+        <div class="page-range-row">
+          <label>
+            <span data-i18n="fromPage">من صفحة</span>
+            <input type="number" id="pdfFromPage" class="jelly-input" min="1" value="1" />
+          </label>
+          <label>
+            <span data-i18n="toPage">إلى صفحة</span>
+            <input type="number" id="pdfToPage" class="jelly-input" min="1" value="25" />
+          </label>
+          <button type="button" class="jelly-btn-accent" id="extractPdfBtn" disabled data-i18n="extractBtn">استخراج النص</button>
+        </div>
+      </div>
+
+      <div id="pane-search" class="mode-pane jelly-surface pad-box">
+        <div class="row-gap">
+          <input type="text" id="bookQueryInput" class="jelly-input" placeholder="ابحث عن كتاب بالاسم أو الموضوع (مثال: Physics, History, Philosophy)..." />
+          <button type="button" class="jelly-btn-accent" id="bookSearchBtn" data-i18n="searchBtn">بحث</button>
+        </div>
+        <div id="bookSearchResults" class="search-results">
+          <div class="muted-note">ابحث في مكتبة الكتب المفتوحة وحمّل الكتاب بنقرة واحدة.</div>
+        </div>
+      </div>
+
+      <div id="pane-paste" class="mode-pane jelly-surface pad-box">
+        <p class="muted-note">يمكنك تعديل أو لصق أي نص مستخرج أدناه ثم الضغط على «بناء الملخص والخريطة الذهنية ✦».</p>
+      </div>
+
+      <div id="ingestProgressBox" class="jelly-surface pad-box hidden" style="margin-top:14px;">
+        <div class="row-between">
+          <span id="ingestStatusText">جارٍ التحميل...</span>
+          <strong id="ingestPercentText">0%</strong>
+        </div>
+        <div class="meter-bar"><i id="ingestBarFill"></i></div>
+      </div>
+
+      <div class="jelly-surface pad-box" style="margin-top:14px;">
+        <div class="row-between">
+          <h3 data-i18n="readyTextTitle">النص الجاهز للتحليل</h3>
+          <span class="tag-badge" id="sourceCharCounter">0 chars</span>
+        </div>
+        <textarea id="sourceTextEditor" class="jelly-input text-editor" placeholder="الصق رابطًا بالأعلى أو ارفع PDF أو اكتب النص هنا..."></textarea>
+        <div class="action-row">
+          <button type="button" class="jelly-btn-accent" id="runStudioAnalysisBtn" disabled data-i18n="buildStudioBtn">تحليل وبناء الخريطة الذهنية ✦</button>
+          <button type="button" class="ghost-action" id="clearSourceEditorBtn" data-i18n="clearBtn">مسح</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. STUDIO (SUMMARY + MIND MAP + KEY POINTS + QUESTIONS + E->S QUIZ) -->
+    <section id="view-studio" class="atlas-page">
+      <div class="page-head">
+        <span class="pill-tag">AI MIND MAP & STUDY STUDIO</span>
+        <h2 data-i18n="studioTitle">الاستوديو والخرائط الذهنية</h2>
+        <p id="studioEngineLabel">ضع رابطًا أو نصًا في المختبر لإنشاء الملخص والخريطة الذهنية والاختبار.</p>
+      </div>
+
+      <div class="jelly-surface pad-box">
+        <div class="row-between">
+          <div>
+            <strong data-i18n="studyChecklistTitle">خطوات المذاكرة قبل الاختبار</strong>
+            <small class="sub-block" data-i18n="studyChecklistSub">أكمل الخطوات الثلاث لفتح اختبار تحديد الرتبة (E ← S)</small>
+          </div>
+          <strong class="accent-stat" id="studioStepPct">0%</strong>
+        </div>
+        <div class="meter-bar"><i id="studioStepBar"></i></div>
+        <div class="checks-row">
+          <label class="check-item"><input type="checkbox" id="chkSummary" /> <span data-i18n="chkSummary">قرأت الملخص</span></label>
+          <label class="check-item"><input type="checkbox" id="chkMindMap" /> <span data-i18n="chkMindMap">استعرضت الخريطة الذهنية</span></label>
+          <label class="check-item"><input type="checkbox" id="chkPoints" /> <span data-i18n="chkPoints">راجعت النقاط المحورية</span></label>
+        </div>
+      </div>
+
+      <div class="studio-grid">
+        <article class="jelly-surface pad-box">
+          <h3 data-i18n="summaryHeading">الملخص الذكي</h3>
+          <div id="studioSummaryBox" class="summary-prose">لم يتم تحليل مصدر بعد.</div>
+        </article>
+
+        <article class="jelly-surface pad-box">
+          <h3 data-i18n="mindMapHeading">الخريطة الذهنية التفاعلية</h3>
+          <div id="studioMindMapBox" class="mindmap-canvas">
+            <div class="muted-note">ستظهر فروع الخريطة الذهنية هنا فور التحليل؛ اضغط على أي فرع لطيّه أو فتحه.</div>
+          </div>
+        </article>
+
+        <article class="jelly-surface pad-box">
+          <h3 data-i18n="pointsHeading">النقاط والمفاهيم المحورية</h3>
+          <ul id="studioPointsList" class="concept-list">
+            <li class="muted-note">ستظهر أهم النقاط المستخرجة هنا.</li>
+          </ul>
+        </article>
+
+        <article class="jelly-surface pad-box">
+          <h3 data-i18n="questionsHeading">بنك الأسئلة المتوقعة</h3>
+          <div id="studioQuestionsList" class="qa-stack">لا توجد أسئلة بعد.</div>
+        </article>
+      </div>
+
+      <div class="jelly-surface quiz-banner">
+        <div>
+          <h3 data-i18n="quizHeading">اختبار تحديد الرتبة (E → S)</h3>
+          <p class="sub-block" id="quizGateLabel" data-i18n="quizLocked">مغلق — أكمل خطوات المذاكرة الثلاث بنسبة 100%</p>
+        </div>
+        <button type="button" class="jelly-btn-accent" id="startRankQuizBtn" disabled data-i18n="startQuizBtn">بدء الاختبار ✦</button>
+      </div>
+
+      <div id="rankQuizBox" class="jelly-surface pad-box hidden" style="margin-top:14px;">
+        <div class="row-between">
+          <span id="quizCounter">1 / 5</span>
+          <span id="quizLives" class="lives-hearts">♥ ♥ ♥</span>
+          <span class="tag-badge" id="quizClock">20s</span>
+        </div>
+        <div class="meter-bar"><i id="quizProgressFill"></i></div>
+        <h3 id="quizPromptText" style="margin:14px 0;"></h3>
+        <div id="quizChoicesGrid" class="choices-grid"></div>
+        <div id="quizAnswerFeedback" class="feedback-text"></div>
+        <button type="button" class="jelly-btn-accent hidden" id="nextQuizBtn">التالي</button>
+      </div>
+    </section>
+
+    <!-- 4. SCHEDULE -->
+    <section id="view-schedule" class="atlas-page">
+      <div class="page-head">
+        <span class="pill-tag">WEEKLY PLANNER</span>
+        <h2 data-i18n="scheduleTitle">جدول المذاكرة الأسبوعي</h2>
+        <p data-i18n="scheduleSub">إدارة حصصك الأسبوعية وتتبّع إنجازك.</p>
+      </div>
+
+      <div class="planner-grid">
+        <form id="addSessionForm" class="jelly-surface pad-box stack-form">
+          <h3 data-i18n="addSessionTitle">إضافة حصة</h3>
+          <label>
+            <span data-i18n="subjectLabel">المادة</span>
+            <select id="sessionSubject" class="jelly-input"></select>
+          </label>
+          <label>
+            <span data-i18n="topicLabel">عنوان الحصة أو الموضوع</span>
+            <input type="text" id="sessionTopic" class="jelly-input" placeholder="مثال: حل مسائل وتلخيص الباب" required />
+          </label>
+          <div class="two-col">
+            <label>
+              <span data-i18n="dayLabel">اليوم</span>
+              <select id="sessionDay" class="jelly-input"></select>
+            </label>
+            <label>
+              <span data-i18n="timeLabel">الوقت</span>
+              <input type="time" id="sessionTime" class="jelly-input" value="18:00" />
+            </label>
+          </div>
+          <label>
+            <span data-i18n="durationLabel">المدة (دقيقة)</span>
+            <select id="sessionDuration" class="jelly-input">
+              <option value="30">30 دقيقة</option>
+              <option value="45">45 دقيقة</option>
+              <option value="60" selected>60 دقيقة</option>
+              <option value="90">90 دقيقة</option>
+              <option value="120">120 دقيقة</option>
+            </select>
+          </label>
+          <button type="submit" class="jelly-btn-accent full-btn" data-i18n="saveSessionBtn">حفظ في الجدول</button>
+        </form>
+
+        <div class="jelly-surface pad-box">
+          <div class="row-between">
+            <h3 data-i18n="weekListTitle">حصص الأسبوع</h3>
+            <span class="tag-badge" id="sessionsTotalBadge">0 حصص</span>
+          </div>
+          <div id="weekSessionsContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SETTINGS & UNIVERSAL AI KEY -->
+    <section id="view-settings" class="atlas-page">
+      <div class="page-head">
+        <span class="pill-tag">UNIVERSAL AI & SYSTEM</span>
+        <h2 data-i18n="settingsTitle">الإعدادات ومفاتيح الذكاء الاصطناعي</h2>
+        <p data-i18n="settingsSub">يشغّل أي مفتاح AI تملكه تلقائيًا أو يعمل عبر السحابة المجانية والمحلل المدمج دون توقف.</p>
+      </div>
+
+      <div class="settings-grid">
+        <div class="jelly-surface pad-box stack-form">
+          <div class="row-between">
+            <h3 data-i18n="aiBoxTitle">تشغيل أي مفتاح AI تلقائيًا</h3>
+            <span class="status-pill online" id="aiModeBadge">سحابي مجاني نشط ✓</span>
+          </div>
+          <p class="hint-line">الصق أي مفتاح API (Gemini، OpenAI، OpenRouter، Groq، Mistral، DeepSeek أو أي مزوّد متوافق مع OpenAI) وسيكتشف الكود نوعه ويشغّله تلقائيًا، أو اتركه فارغًا للعمل المجاني الفوري:</p>
+
+          <div class="row-gap">
+            <input type="password" id="universalApiKeyInput" class="jelly-input" dir="ltr" placeholder="AIza... / sk-... / sk-or-... / gsk_..." />
+            <button type="button" class="jelly-btn-accent" id="activateKeyBtn" data-i18n="activateKeyBtn">تفعيل</button>
+          </div>
+
+          <label class="stack-field" style="margin-top:4px;">
+            <span data-i18n="customEndpointLabel">رابط مزوّد مخصص أو نموذج محدد (اختياري)</span>
+            <input type="text" id="customEndpointInput" class="jelly-input" dir="ltr" placeholder="https://api.openai.com/v1/chat/completions | gpt-4o-mini" />
+          </label>
+
+          <div class="links-row">
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-link">AI Studio ↗</a>
+            <a href="https://openrouter.ai/keys" target="_blank" rel="noopener" class="text-link">OpenRouter ↗</a>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="text-link">Groq ↗</a>
+            <button type="button" class="jelly-btn-ghost" id="testAiBtn">اختبار الاتصال</button>
+            <button type="button" class="ghost-action danger-txt" id="clearAiKeyBtn">إزالة المفتاح</button>
+          </div>
+        </div>
+
+        <form id="studentProfileForm" class="jelly-surface pad-box stack-form">
+          <h3 data-i18n="profileTitle">بيانات الطالب</h3>
+          <label>
+            <span data-i18n="nameLabel">الاسم</span>
+            <input type="text" id="profileNameInput" class="jelly-input" />
+          </label>
+          <div class="two-col">
+            <label>
+              <span data-i18n="yearLabel">الصف</span>
+              <select id="profileYearSelect" class="jelly-input">
+                <option>الصف الأول الثانوي</option>
+                <option>الصف الثاني الثانوي</option>
+                <option selected>الصف الثالث الثانوي</option>
+                <option>المرحلة الجامعية</option>
+              </select>
+            </label>
+            <label>
+              <span data-i18n="trackLabel">الشعبة</span>
+              <select id="profileTrackSelect" class="jelly-input">
+                <option>عام - علمي</option>
+                <option>عام - أدبي</option>
+                <option>أزهري - علمي</option>
+                <option>أزهري - أدبي</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="jelly-btn-accent" data-i18n="saveProfileBtn">حفظ البيانات</button>
+        </form>
+
+        <div class="jelly-surface pad-box stack-form">
+          <h3 data-i18n="backupTitle">البيانات والضبط</h3>
+          <div class="links-row">
+            <button type="button" class="jelly-btn-ghost" id="exportJsonBtn" data-i18n="exportBtn">تصدير نسخة (JSON)</button>
+            <button type="button" class="ghost-action danger-txt" id="resetAllBtn" data-i18n="resetBtn">إعادة ضبط</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Liquid Jelly Dock -->
+  <nav class="jelly-dock" aria-label="التنقل السفلي">
+    <div class="dock-bubble" id="dockBubble"></div>
+
+    <button class="dock-btn active" data-nav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span data-i18n="navHome">الرئيسية</span>
+    </button>
+
+    <button class="dock-btn" data-nav="books">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span data-i18n="navBooks">الكتب</span>
+    </button>
+
+    <button class="dock-btn" data-nav="studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48 2.83-2.83"/></svg>
+      <span data-i18n="navStudio">الاستوديو</span>
+    </button>
+
+    <button class="dock-btn" data-nav="schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      <span data-i18n="navSchedule">الجدول</span>
+    </button>
+
+    <button class="dock-btn" data-nav="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span data-i18n="navSettings">الإعدادات</span>
+    </button>
+  </nav>
+
+  <div id="atlasToast" class="jelly-toast"></div>
+
+  <div id="rankModal" class="modal-overlay hidden">
+    <div class="jelly-surface modal-card">
+      <div class="modal-rank-circle" id="modalRankGlyph">S</div>
+      <h2 id="modalRankHeading">نتيجة التقييم</h2>
+      <p id="modalRankBody"></p>
+      <button type="button" class="jelly-btn-accent" id="closeRankModalBtn">متابعة</button>
+    </div>
+  </div>
+
+  <script src="atlas-core.js" defer></script>
+</body>
+</html>
